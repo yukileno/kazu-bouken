@@ -627,9 +627,9 @@ const q1_letters=(a,n)=>ch(a,q1_range(n),i=>q1_AB[i]);
 
 /* ==== 1 かぞえの しま ==== */
 const q1_ITEMS=[{m:apple,n:'りんご'},{m:q1_acorn,n:'どんぐり'},{m:q1_fish,n:'さかな'},{m:q1_flower,n:'はな'},{m:mush[0],n:'きのこ'},{m:candy,n:'あめ'}];
-const q1_cells=(n,cols=6,rows=3)=>shuf(q1_range(cols*rows)).slice(0,n).map(c=>[(c%cols-(cols-1)/2)*1.6+(Math.random()-.5)*.3,0,(Math.floor(c/cols)-(rows-1)/2)*1.3]);
-const q1_count=(n=rnd(1,10))=>{const it=any(q1_ITEMS);return{...q1_num(n),n,q:`${it.n}の かずは <b>いくつ</b>？`,pts:q1_tall()?box3(2.6,1,-2.4,2.4):box3(4.8,1.2,-1.6,1.6),pit:q1_tall()?.95:.7,
- set(q){q.e=(q1_tall()?q1_cells(n,3,4):q1_cells(n)).map((p,i)=>ent(it.m,p,{s:2.1,bob:i+1}));q1_guide(-7,.5);q.lb=()=>q.cnt?[...q.e].sort((a,b)=>a.p[0]-b.p[0]).map((e,i)=>({p:[e.p[0],1.4,e.p[2]],t:i+1,c:'dk'})):[]},
+const q1_cells=(n,cols=6,rows=3)=>shuf(q1_range(cols*rows)).slice(0,n).map(c=>[(c%cols-(cols-1)/2)*1.6+(Math.random()-.5)*.3,0,(Math.floor(c/cols)-(rows-1)/2)*1.6]);
+const q1_count=(n=rnd(1,10))=>{const it=any(q1_ITEMS);return{...q1_num(n),n,q:`${it.n}の かずは <b>いくつ</b>？`,pts:q1_tall()?box3(2.6,1.2,-3,2.8):box3(4.8,1.2,-2.2,2.1),pit:q1_tall()?1:.92,
+ set(q){q.e=(q1_tall()?q1_cells(n,3,4):q1_cells(n)).map((p,i)=>ent(it.m,p,{s:1.45,bob:i+1}));q.lb=()=>q.cnt?[...q.e].sort((a,b)=>a.p[0]-b.p[0]).map((e,i)=>({p:[e.p[0],1.4,e.p[2]],t:i+1,c:'dk'})):[]},
  win(q){q.cnt=1;q.e.forEach((e,i)=>go(e,e.p,{w:i*.07,arc:1}))},hint:()=>`ひとつずつ ゆびで おさえて、<br>「いち、に、さん…」と かぞえよう。`,good:`${it.n}は <b>${n}</b>`}};
 const q1_dasu=(n=rnd(3,10))=>{const it=any([q1_ITEMS[0],q1_ITEMS[1],q1_ITEMS[5]]);return{mode:'act',ans:n,n,sol:[...Array(n).fill('p1'),'ok'],q:`${it.n}を <big>${n}こ</big> だそう。`,pts:box3(4.6,1.6,-1.6,1.6),pit:.75,
  set(q){ent(q1_frame,[0,0,0],{s:1.25,np:1});q.u=[];q1_guide(-5.4,.3)},acts:[['p1','＋1'],['m1','−1'],['ok','できた！','go']],
@@ -647,7 +647,7 @@ const q1_zero=()=>{const it=any([q1_ITEMS[0],q1_ITEMS[1],q1_ITEMS[5]]),v=shuf([0
  :{...ch(v[k],opts(v[k],[0,v[k]+1,1,2],0,10),x=>x+'こ'),...base,kind:'count',k,q:`★の かごの ${it.n}は <b>なんこ</b>？`,hint:()=>'かごの なかを よく みよう。<br>ひとつも ない ときは「0」だよ。',good:v[k]?`<b>${v[k]}こ</b>だね`:'ひとつも ないから <b>0こ</b>'}};
 const q1_narabi=()=>{const d=any([1,1,-1]),s0=d>0?rnd(0,6):rnd(4,10),s=q1_range(5).map(i=>s0+d*i),k=rnd(1,4),v=s[k],X=i=>(i-2)*2.1;
  return{...q1_num(v,[v+d*2,10-v]),s,k,q:`じゅんに ならんで いるよ。<b>□</b>の かずは？`,pts:box3(5.8,2.6,-1.4,1.8),pit:.45,
- set(q){s.forEach((n,i)=>ent(q1_stone,[X(i),0,0],{np:1}));q.st=ent(starM,[X(k),1.1,0],{bob:1});q.h=null;q1_guide(-7,.3);q.lb=()=>s.map((n,i)=>({p:[X(i),.4,.45],t:i===k&&!q.done?'□':String(n),c:'dk'}))},
+ set(q){s.forEach((n,i)=>ent(q1_stone,[X(i),0,0],{np:1}));q.st=ent(starM,[X(k),1.1,0],{bob:1});q.h=null;q1_guide(-7.6,.3);q.lb=()=>s.map((n,i)=>({p:[X(i),.4,.45],t:i===k&&!q.done?'□':String(n),c:'dk'}))},
  win(q){go(q.st,[X(k),3,0],{d:.5,arc:1})},hint:()=>`${d>0?'みぎへ いくと 1ずつ ふえる':'みぎへ いくと 1ずつ へる'}よ。<br>となりの かずから かぞえよう。`,good:s.join('、')}};
 const q1_i1=i=>[q1_count,q1_dasu,q1_kurabe,q1_zero,q1_narabi][i]();
 
@@ -828,7 +828,7 @@ const q2_shelf=mesh(m=>{m.mat(.7);boxy(m,0,.22,0,9.6,.18,.8,'#a86a2c',.05);for(c
 const q2_counts=same=>{for(let t=0;t<200;t++){const k=same.k,v=q2_pick(same.eq?k-1:k,1,9);if(same.eq)v.splice(rnd(0,v.length),0,v[0]);if(sum(v)<=25)return shuf(v)}return same.eq?[3,5,3,6].slice(0,same.k):[2,4,6,8].slice(0,same.k)};
 const q2_fruitScene=q=>{const k=q.ids.length,cells=shuf([...Array(30).keys()]);let c=0;q.cols=q.ids.map((f,j)=>[...Array(q.v[j]).keys()].map(()=>{const p=cells[c++];return ent(q2_FR[f].m,[-4.05+(p%10)*.9+(Math.random()-.5)*.16,0,-2.6+Math.floor(p/10)*.95+(Math.random()-.5)*.12],{s:1.15})}));
  const X=j=>(j-(k-1)/2)*2.25;q.X=X;q.on=false;
- if(!q2_nr())guide(-5.7,.6);else view.pts=q2_box(4.7,1.2,-3,1.9);
+ if(!q2_nr())guide(-6.7,.6);else view.pts=q2_box(4.7,1.2,-3,1.9);
  q.lb=()=>q.ids.map((f,j)=>({p:[X(j),q.on?0:.05,1.5],t:q2_FR[f].n,c:'dk'}))};
 const q2_arrange=q=>{if(q.on)return;q.on=true;ent(q2_shelf,[0,0,.4],{});q.cols.forEach((col,j)=>col.forEach((e,n)=>go(e,[q.X(j),.42+n*.66,.45],{d:.55,w:n*.09+j*.04,arc:.6})));[0,1,2,3,4,5].forEach(i=>tone(420+i*60,i*.09,.08,'sine',.15));
  view.pts=q2_nr()?q2_box(4.4,6.9,0,1.7):q2_box(4.8,6.9,0,1.7,-6.4);const p0=view.pit,v=view;for(let i=1;i<=10;i++)wait(()=>{if(view===v){v.pit=mix(p0,.16,i/10);dirty=true}},i*45)};
@@ -1104,16 +1104,16 @@ const q3_ghostQ=(i=rnd(0,4))=>[()=>q3_gcalc(),q3_gleft,q3_gsplit,q3_gdiff,()=>q3
 const q3_zz={get pts(){return q3_pts(q3_tall()?4:6.4,2,-2,2.2)},pit:.75,sky:'sand'};
 const q3_zch=(s,u,c=[])=>ch(s,opts(s,[0,s+1,s-1,...c],0,10),u==='ほん'?q3_hon:v=>v+u);
 const q3_tama=(a,b)=>{const s=a+b;return{...q3_zch(s,'こ',[a,b,10]),a,b,n:s,op:'＋',...q3_zz,q:`たまいれを したよ。1かいめは <b>${a}こ</b>、<br>2かいめは <b>${b}こ</b> はいった。あわせて なんこ？`,
- set(q){q.es=[];[[a,-2.2],[b,2.2]].forEach(([n,x],k)=>{ent(q3_basket,[x,0,0],{np:1});for(let i=0;i<n;i++)q.es.push(ent(q3_ball[k],[x-.66+(i%3)*.66,.12,-.62+Math.floor(i/3)*.62],{s:1}))});if(!q3_tall())guide(-5.6,.6);q.lb=()=>[{p:[-2.2,0,2],t:'1かいめ',c:'dk'},{p:[2.2,0,2],t:'2かいめ',c:'dk'}]},
+ set(q){q.es=[];[[a,-2.2],[b,2.2]].forEach(([n,x],k)=>{ent(q3_basket,[x,0,0],{np:1});for(let i=0;i<n;i++)q.es.push(ent(q3_ball[k],[x-.66+(i%3)*.66,.12,-.62+Math.floor(i/3)*.62],{s:1}))});if(!q3_tall())guide(-6.3,.6);q.lb=()=>[{p:[-2.2,0,2],t:'1かいめ',c:'dk'},{p:[2.2,0,2],t:'2かいめ',c:'dk'}]},
  win(q){q.es.forEach((e,i)=>go(e,[...e.p],{w:i*.09,d:.55,arc:1.8}))},hint:()=>'0こは、1つも はいらなかったと いうことだよ。<br>2つの かごの なかを あわせて かぞえよう。',good:`${a}＋${b}＝<b>${s}</b>`}};
 const q3_pins=()=>{const k=any([0,6,0,rnd(1,5)]),ask=Math.random()<.7,s=ask?6-k:k,fall=shuf([0,1,2,3,4,5]).slice(0,k);return{...q3_zch(s,'ほん',[6,6-s]),a:6,b:ask?k:6-k,n:s,op:'−',...q3_zz,pts:q3_pts(q3_tall()?3.4:5.6,1.8,-1.6,2),pit:.6,q:ask?`ぴんは 6ぽん。ぼうるを ころがすと<br><b>${q3_hon(k)}</b> たおれた。たって いる ぴんは？`:`ぴんは 6ぽん。たって いるのは <b>${q3_hon(6-k)}</b>。<br>たおれた ぴんは？`,
- set(q){q.pin=[0,1,2,3,4,5].map(i=>{const x=-2.6+i*1.04,f=fall.includes(i);return ent(q3_pin,f?[x+.45,.22,-.4]:[x,0,-.4],{z:f?PI/2-.12:0,s:1.15})});q.ball=ent(q3_bowl,[q3_tall()?2.4:4.2,0,1.2],{});if(!q3_tall())guide(-5,.8)},
+ set(q){q.pin=[0,1,2,3,4,5].map(i=>{const x=-2.6+i*1.04,f=fall.includes(i);return ent(q3_pin,f?[x+.45,.22,-.4]:[x,0,-.4],{z:f?PI/2-.12:0,s:1.15})});q.ball=ent(q3_bowl,[q3_tall()?2.4:4.2,0,1.2],{});if(!q3_tall())guide(-5.8,.8)},
  win(q){go(q.ball,[-3.6,0,1.2],{d:1});q.pin.forEach((e,i)=>go(e,[...e.p],{w:i*.08,d:.45,arc:.8}))},hint:()=>`はじめは 6ぽん。たおれた ぴんと、<br>たって いる ぴんを みわけよう。1ぽんも なければ 0ほん だよ。`,good:`6−${ask?k:6-k}＝<b>${s}</b>`}};
 const q3_eat=()=>{const a=rnd(3,9),b=Math.random()<.5?0:a,s=a-b;return{...q3_zch(s,'こ',[a,10-a]),a,b,n:s,op:'−',...q3_zz,pts:q3_pts(5,2,-2.2,2.4),q:`おさらに あめが <b>${a}こ</b>。<br><b>${b}こ</b> たべると、のこりは なんこ？`,
- set(q){ent(q3_plate,[0,0,0],{np:1});q.es=[...Array(a).keys()].map(i=>ent(candy,[-1+(i%3),.14,-.85+Math.floor(i/3)*.85],{s:1.15}));q.f=friends([pal()])[0];ent(FR[q.f].m,[3.7,0,0],{fr:q.f,s:1.1,bob:1});guide(-4,.8)},
+ set(q){ent(q3_plate,[0,0,0],{np:1});q.es=[...Array(a).keys()].map(i=>ent(candy,[-1+(i%3),.14,-.85+Math.floor(i/3)*.85],{s:1.15}));q.f=friends([pal()])[0];ent(FR[q.f].m,[3.7,0,0],{fr:q.f,s:1.1,bob:1});guide(-4.7,.8)},
  win(q){if(b)q.es.forEach((e,i)=>go(e,[3.7,1,.2],{w:i*.09,d:.45,arc:1.4,done:()=>kill(e)}))},hint:()=>b?'ぜんぶ たべたら、おさらは どうなるかな。':'0こ たべると いうのは、1つも たべないと いうことだよ。',good:`${a}−${b}＝<b>${s}</b>`}};
 const q3_zexp=()=>{const a=rnd(2,9),good=any([`${a}−${a}`,'0＋0']),vals=shuf([good,`${a}−0`,`0＋${a}`,`${a}＋0`].slice(0,4));return{...ch(good,vals),a,n:0,op:'expr',...q3_zz,q:'かごは からっぽ。<br>こたえが <b>0</b>に なる しきは どれ？',
- set(q){for(const x of[-2.2,2.2])ent(q3_basket,[x,0,0],{np:1});if(!q3_tall())guide(-5.6,.6);q.lb=()=>[{p:[-2.2,.5,0],t:'0こ',c:'dk'},{p:[2.2,.5,0],t:'0こ',c:'dk'}]},
+ set(q){for(const x of[-2.2,2.2])ent(q3_basket,[x,0,0],{np:1});if(!q3_tall())guide(-6.3,.6);q.lb=()=>[{p:[-2.2,.5,0],t:'0こ',c:'dk'},{p:[2.2,.5,0],t:'0こ',c:'dk'}]},
  hint:()=>'0は、1つも ないこと。<br>1つも のこらないか、はじめから ないのは どれかな。',good:`${good}＝<b>0</b>`}};
 const q3_zeroQ=(i=rnd(0,4))=>{if(i===0)return q3_tama(rnd(1,9),0);if(i===1){const b=Math.random()<.35?0:rnd(1,9);return q3_tama(0,b)}if(i===2)return q3_pins();if(i===3)return q3_eat();return q3_zexp()};
 
